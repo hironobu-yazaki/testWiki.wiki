@@ -32,7 +32,7 @@
   - [[Native Ads|Native-Ads-Integration-For-iOS-english]]
   - [[Banner Ads|Banner-Integration-For-iOS-english]]
   - [[RewardVideo|RewardVideo-For-iOS-english]]
-  - [[DFP RewardVideo(GenieeCustomMediation)|Geniee-Mediation-Integration-For-iOS-iAd-english]]
+  - [[DFP RewardVideo(GenieeCustomMediation)|Geniee-Mediation-Integration-For-iOS-DoubleClick-english]]
 
 
 #### Optimization Ads Delivery
