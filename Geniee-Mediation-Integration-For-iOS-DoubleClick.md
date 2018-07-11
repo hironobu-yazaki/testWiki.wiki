@@ -1,0 +1,208 @@
+## iOS DoubleClick動画リワードにおけるGenieeカスタムメディエーション実装
+
+動画リワード広告とは、アプリ内で使用可能なアイテムやポイントをユーザーに付与する代わりに、約15秒〜30秒程度の動画広告を表示する広告フォーマットです。  
+本機能を使用する事により、DoubleClickの動画リワードで、Genieeのメディエーション機能により各アドネットワークの動画のリワード広告を表示します。
+
+## 実装準備
+
+### GoogleMobileAds の追加
+Podfileに以下の行を記述します。
+
+```
+pod 'Google-Mobile-Ads-SDK'
+```
+
+### GNAdDFPRewardMediationAdapterの追加
+#### Cocoapodsで導入する
+Podfileに以下を記述します。
+
+```
+TODO:対応され次第、変更する。
+pod 'Geniee-iOS-SDK', :git => 'https://github.com/geniee-ssp/Geniee-iOS-SDK.git', :branch => 'master'
+```
+
+#### 手動で導入する
+<details><summary>手動導入手順はこちら</summary>
+GNAdDFPRewardMediationAdapter をダウンロードします。  
+
+GNAdDFPRewardMediationAdapter.framework をドラッグアンドドロップでプロジェクトにコピーして追加してください。
+</details>
+
+#### 共通対応
+- ナビゲータエリアよりプロジェクトを選択し、"TARGET" -> "General" を選択する。  
+  "Embedded Binaries" へ　"GNAdDFPRewardMediationAdapter.framework" を追加する。
+- ナビゲータエリアよりプロジェクトを選択し、"TARGETS" -> "Build Settings" を選択する。  
+  "Other Linker Flags" から　"$(inherited)" と "GoogleMobileAds" を削除する。
+
+### Geniee SDK の追加
+Geniee SDK のインストールは、下記スタートガイドから行ってください。
+
+[スタートガイド](Install-iOS-SDK.md)
+
+### 各アドネットワーク用SDK、アダプターの追加
+動画リワードでは、配信で使用するアドネットワーク毎のSDKとアダプターの設定が必要です。
+以下よりアドネットワークのリンクから導入方法を参照して下さい。
+
+| アドネットワーク　| 検証済みバージョン　|
+|:---|---:|
+| [maio](RewardVideo-Ad-Integration-ADNW-Maio-For-iOS.md) | 1.3.0 |
+| [AppLovin](RewardVideo-Ad-Integration-ADNW-Applovin-For-iOS.md) | 5.0.1 | 
+| [Unity Ads](RewardVideo-Ad-Integration-ADNW-UnityAds-For-iOS.md) | 2.2.1 | 
+| [AdColony](RewardVideo-Ad-Integration-ADNW-AdColony-For-iOS.md) | 3.3.4 | 
+| [Tapjoy](RewardVideo-Ad-Integration-ADNW-Tapjoy-For-iOS.md) | 11.12.2 | 
+| [Vungle](RewardVideo-Ad-Integration-ADNW-Vungle-For-iOS.md) | 6.2.0 | 
+| [Nend](RewardVideo-Ad-Integration-ADNW-Nend-For-iOS.md) | 4.0.6 | 
+| [AMoAd](RewardVideo-Ad-Integration-ADNW-Amoad-For-iOS.md) | 5.2.1 | 
+
+## 動画リワード広告の実装
+
+
+### Delegateメソッドを実装する
+GADRewardBasedVideoAdDelegateを実装します。
+
+- ObjectiveC
+<details><summary>Delegate実装手順はこちら</summary>
+
+ヘッダーファイルへimport、Delegateの記述を追加します。
+
+例：ViewController.h
+```
+#import <GoogleMobileAds/GoogleMobileAds.h>
+@interface ViewController <GADRewardBasedVideoAdDelegate>
+```
+
+Delegateを指定します。
+
+例：Viewcontroller.m
+
+```
+[GADRewardBasedVideoAd sharedInstance].delegate = self;
+```
+
+SDKから通知を受け取る為の、GADRewardBasedVideoAdDelegateのメソッドを実装します。
+
+例：Viewcontroller.m
+
+```
+// ユーザーに報酬を付与した事を通知するデリゲート.
+- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didRewardUserWithReward:(GADAdReward *)reward {
+}
+
+// ロード失敗を通知するデリゲート.
+(void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didFailToLoadWithError:(NSError *)error {
+}
+
+// リワード動画広告が受信された事を通知するデリゲート.
+- (void)rewardBasedVideoAdDidReceiveAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+}
+
+// リワード動画広告がOpenされた事を通知するデリゲート.
+- (void)rewardBasedVideoAdDidOpen:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+}
+
+// リワード動画広告の再生開始を通知するデリゲート.
+- (void)rewardBasedVideoAdDidStartPlaying:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+}
+
+// リワード動画広告の再生完了を通知するデリゲート.
+- (void)rewardBasedVideoAdDidCompletePlaying:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+}
+
+// リワード動画広告が終了した事を通知するデリゲート.
+- (void)rewardBasedVideoAdDidClose:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+}
+
+// リワード動画広告がアプリケーションから離れる事を通知するデリゲート.
+- (void)rewardBasedVideoAdWillLeaveApplication:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+}
+```
+</details>
+
+- Swift
+<details><summary>Delegate実装手順はこちら</summary>
+Delegateを指定します。
+
+```
+GADRewardBasedVideoAd.sharedInstance().delegate = self
+```
+
+SDKから通知を受け取る為の、GADRewardBasedVideoAdDelegateのメソッドを実装します。
+
+```
+extension ViewController : GADRewardBasedVideoAdDelegate {
+
+    // ユーザーに報酬を付与した事を通知するデリゲート.
+    func rewardBasedVideoAd(_ rewardBasedVideoAd: GADRewardBasedVideoAd, didRewardUserWith reward: GADAdReward) {
+    }
+    
+    // ロード失敗を通知するデリゲート.
+    func rewardBasedVideoAd(_ rewardBasedVideoAd: GADRewardBasedVideoAd, didFailToLoadWithError error: Error) {
+    }
+    
+    // リワード動画広告が受信された事を通知するデリゲート.
+    func rewardBasedVideoAdDidReceive(_ rewardBasedVideoAd: GADRewardBasedVideoAd) {
+    }
+    
+    // リワード動画広告がOpenされた事を通知するデリゲート.
+    func rewardBasedVideoAdDidOpen(_ rewardBasedVideoAd: GADRewardBasedVideoAd) {
+    }
+    
+    // リワード動画広告の再生開始を通知するデリゲート.
+    func rewardBasedVideoAdDidStartPlaying(_ rewardBasedVideoAd: GADRewardBasedVideoAd) {
+    }
+    
+    // リワード動画広告の再生完了を通知するデリゲート.
+    func rewardBasedVideoAdDidCompletePlaying(_ rewardBasedVideoAd: GADRewardBasedVideoAd) {
+    }
+
+    // リワード動画広告が終了した事を通知するデリゲート.
+    func rewardBasedVideoAdDidClose(_ rewardBasedVideoAd: GADRewardBasedVideoAd) {
+    }
+
+    // リワード動画広告がアプリケーションから離れる事を通知するデリゲート.
+    func rewardBasedVideoAdWillLeaveApplication(_ rewardBasedVideoAd: GADRewardBasedVideoAd) {
+    }
+}
+```
+</details>
+
+
+### 動画リワード広告のロード
+
+ロードリクエストにUnitIDを指定して、動画広告ロードリクエストします。
+
+Note:
+  
+1つの動画広告が表示された後に別の動画広告を表示する場合は、もう一度loadRequestを実行する必要があります。
+
+- ObjectiveC
+
+```
+DFPRequest *request = [DFPRequest request];
+[[GADRewardBasedVideoAd sharedInstance] loadRequest:request withAdUnitID:@"YOUR_UNIT_ID"];
+```
+
+- Swift
+```
+let request :DFPRequest = DFPRequest()
+GADRewardBasedVideoAd.sharedInstance().load(request, withAdUnitID: "YOUR_UNIT_ID")
+```
+
+### 動画リワード広告表示
+
+動画広告が準備完了であることを確認し、動画広告を表示します。
+
+- ObjectiveC
+
+```
+if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
+    [[GADRewardBasedVideoAd sharedInstance] presentFromRootViewController:self];
+}
+```
+- Swift
+
+```
+if GADRewardBasedVideoAd.sharedInstance().isReady == true {
+    GADRewardBasedVideoAd.sharedInstance().present(fromRootViewController: self)
+}
+```
