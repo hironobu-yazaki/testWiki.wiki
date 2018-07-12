@@ -17,8 +17,7 @@ pod 'Google-Mobile-Ads-SDK'
 Podfileに以下を記述します。
 
 ```
-TODO:対応され次第、変更する。
-pod 'Geniee-iOS-SDK', :git => 'https://github.com/geniee-ssp/Geniee-iOS-SDK.git', :branch => 'master'
+pod 'Geniee-DFP-Mediation-Adapter'
 ```
 
 #### 手動で導入する
@@ -26,13 +25,16 @@ pod 'Geniee-iOS-SDK', :git => 'https://github.com/geniee-ssp/Geniee-iOS-SDK.git'
 GNAdDFPRewardMediationAdapter をダウンロードします。  
 
 GNAdDFPRewardMediationAdapter.framework をドラッグアンドドロップでプロジェクトにコピーして追加してください。
+
+ナビゲータエリアよりプロジェクトを選択し、"TARGET" -> "General" を選択する。  
+"Embedded Binaries" へ　"GNAdDFPRewardMediationAdapter.framework" を追加する。
 </details>
 
 #### 共通対応
-- ナビゲータエリアよりプロジェクトを選択し、"TARGET" -> "General" を選択する。  
-  "Embedded Binaries" へ　"GNAdDFPRewardMediationAdapter.framework" を追加する。
+- ナビゲータエリアより"Pods/***.xconfig" を選択する。  
+  "OTHER_LDFLAGS" から -framework "GoogleMobileAds" を削除する。
 - ナビゲータエリアよりプロジェクトを選択し、"TARGETS" -> "Build Settings" を選択する。  
-  "Other Linker Flags" から　"$(inherited)" と "GoogleMobileAds" を削除する。
+  "Other Linker Flags" から "GoogleMobileAds" を削除する。
 
 ### Geniee SDK の追加
 Geniee SDK のインストールは、下記スタートガイドから行ってください。
