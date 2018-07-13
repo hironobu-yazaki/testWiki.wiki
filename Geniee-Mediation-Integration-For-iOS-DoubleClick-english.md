@@ -23,7 +23,9 @@ pod 'Geniee-DFP-Mediation-Adapter'
 #### Introduction with manual
 <details><summary>About manual installation procedure
 </summary>
-Download [GNAdDFPRewardMediationAdapter](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/develop/GNAdDFPRewardMediationAdapter/Framework).  
+Download GNAdDFPRewardMediationAdapter.
+
+[GNAdDFPRewardMediationAdapter](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/develop/GNAdDFPRewardMediationAdapter/Framework)  
 
 Copy GNAdDFPRewardMediationAdapter.framework to the project by drag-and-drop.
 
