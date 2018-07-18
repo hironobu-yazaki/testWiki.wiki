@@ -93,7 +93,7 @@ SDKから通知を受け取る為の、GADRewardBasedVideoAdDelegateのメソッ
 }
 
 // ロード失敗を通知するデリゲート.
-(void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didFailToLoadWithError:(NSError *)error {
+- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didFailToLoadWithError:(NSError *)error {
 }
 
 // リワード動画広告が受信された事を通知するデリゲート.
@@ -203,10 +203,188 @@ if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
     [[GADRewardBasedVideoAd sharedInstance] presentFromRootViewController:self];
 }
 ```
+
 - Swift
 
 ```
 if GADRewardBasedVideoAd.sharedInstance().isReady == true {
     GADRewardBasedVideoAd.sharedInstance().present(fromRootViewController: self)
+}
+```
+
+## DoubleClick動画リワード広告がNo fillとなる場合の対応
+DoubleClickの動画リワードがLoad失敗になった場合に、Geniee SDKを呼び出すことで、広告の空き枠を防ぐことができます。実装手順は以下の通りです。
+
+### GNAdSDK I/Fの使用準備
+
+Geniee SDKの GNSVideoReward をインポートします。  
+
+- ObjectiveC  
+ヘッダーファイルをimportし、Delegateを追加します。
+
+例：ViewController.h
+
+```
+#import <GNAdSDK/GNSRequest.h>
+#import <GNAdSDK/GNSRewardVideoAdDelegate.h>
+@interface ViewController <GADRewardBasedVideoAdDelegate, GNSRewardVideoAdDelegate>
+```
+
+- Swift  
+以下の内容のヘッダーファイルを追加します。
+
+```
+#import <GNAdSDK/GNSRequest.h>
+#import <GNAdSDK/GNSRewardVideoAdDelegate.h>
+```
+
+ナビゲータエリアよりプロジェクトを選択し、"TARGET" -> "Build Settings" を選択する。  
+"Objective-C Bridging Header" へ　上記で作成したヘッダーファイルのパスを追加する。
+
+### Delegateメソッドを実装する
+GNSRewardVideoAdDelegateを実装します。
+
+- ObjectiveC
+<details><summary>Delegate実装手順はこちら</summary>
+Delegateを指定します。
+
+```
+[GNSRewardVideoAd sharedInstance].delegate = self;
+```
+
+SDKから通知を受け取る為の、GNSRewardVideoAdDelegateのメソッドを実装します。
+
+```
+// ロード失敗を通知するデリゲート.
+- (void)rewardVideoAd:(GNSRewardVideoAd *)rewardVideoAd didFailToLoadWithError:(NSError *)error {
+}
+
+// リワード動画広告が受信された事を通知するデリゲート.
+- (void)rewardVideoAdDidReceiveAd:(GNSRewardVideoAd *)rewardVideoAd
+{
+}
+
+// リワード動画広告の再生開始を通知するデリゲート.
+- (void)rewardVideoAdDidStartPlaying:(GNSRewardVideoAd *)rewardVideoAd {
+}
+
+// リワード動画広告が終了した事を通知するデリゲート.
+- (void)rewardVideoAdDidClose:(GNSRewardVideoAd *)rewardVideoAd {
+}
+
+// ユーザーに報酬を付与した事を通知するデリゲート.
+- (void)rewardVideoAd:(GNSRewardVideoAd *)rewardVideoAd didRewardUserWithReward:(GNSAdReward *)reward {
+}
+```
+</details>
+
+- Swift
+<details><summary>Delegate実装手順はこちら</summary>
+Delegateを指定します。
+
+```
+GNSRewardVideoAd.sharedInstance().delegate = self
+```
+
+SDKから通知を受け取る為の、GNSRewardVideoAdDelegateのメソッドを実装します。
+
+```
+extension ViewController : GNSRewardVideoAdDelegate {
+
+    // リワード動画広告が受信された事を通知するデリゲート.
+    func rewardVideoAdDidReceive(_ rewardVideoAd: GNSRewardVideoAd!) {
+    }
+    
+    // ユーザーに報酬を付与した事を通知するデリゲート.
+    func rewardVideoAd(_ rewardVideoAd: GNSRewardVideoAd!, didRewardUserWith reward: GNSAdReward!) {
+    }
+    
+    // ロード失敗を通知するデリゲート.
+    func rewardVideoAd(_ rewardVideoAd: GNSRewardVideoAd!, didFailToLoadWithError error: Error!) {
+    }
+    
+    // リワード動画広告の再生開始を通知するデリゲート.
+    func rewardVideoAdDidStartPlaying(_ rewardVideoAd: GNSRewardVideoAd!) {
+    }
+    
+    // リワード動画広告が終了した事を通知するデリゲート.
+    func rewardVideoAdDidClose(_ rewardVideoAd: GNSRewardVideoAd!) {
+    }
+}
+```
+</details>
+
+### 動画リワード広告のロード
+
+DoubleClickのLoadが失敗した場合に呼び出されるメソッドにGeniee SDK動画リワードのloadメソッドを実装します。  
+ロードリクエストにZoneIDを指定します。  
+１つの動画の再生完了後に別の動画を見せる場合、再びロードリクエストを行う必要があります。
+
+- ObjectiveC
+```
+- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didFailToLoadWithError:(NSError *)error {
+    GNSRequest *request = [GNSRequest request];
+    [[GNSRewardVideoAd sharedInstance] loadRequest:request
+                                        withZoneID:@"YOUR_ZONE_ID"];
+}
+```
+
+- Swift
+```
+func rewardBasedVideoAd(_ rewardBasedVideoAd: GADRewardBasedVideoAd, didFailToLoadWithError error: Error) {
+    let request = GNSRequest()
+    GNSRewardVideoAd.sharedInstance().load(request, withZoneID: "YOUR_ZONE_ID")
+}
+```
+
+### 動画リワード広告表示
+
+DoubleClick → Geniee SDKの順で、loadが完了しているかを確認し、showメソッドで動画を表示します。  
+showは必ずDoubleClickのLoad実行後に実施するようにして下さい。  
+
+- ObjectiveC
+
+```
+if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
+    [[GADRewardBasedVideoAd sharedInstance] presentFromRootViewController:self];
+} else if ([[GNSRewardVideoAd sharedInstance] canShow]) {
+    [[GNSRewardVideoAd sharedInstance] show:self];
+}
+```
+
+- Swift
+
+```
+if GADRewardBasedVideoAd.sharedInstance().isReady == true {
+    rewardBasedVideo?.present(fromRootViewController: self)
+} else if GNSRewardVideoAd.sharedInstance().canShow() {
+    GNSRewardVideoAd.sharedInstance().show(self)
+}
+```
+
+### ユーザに報酬を付与
+
+動画広告で収益を最大化するには、動画広告視聴者に報酬を与えることが重要です。   GNSAdRewardには以下の項目が含まれます。  
+
+- reward.type：SSPの通貨タイプ設定
+- reward.amount：SSPの通貨額設定
+
+動画広告視聴者に報酬を与えるには、didRewardUserWithRewardコールバックメソッドを使用します。
+
+- ObjectiveC
+
+```
+- (void)rewardVideoAd:(GNSRewardVideoAd *)rewardVideoAd didRewardUserWithReward:(GNSAdReward *)reward {
+    NSLog(@"ViewController: Reward received type=%@, amount=%lf"
+          ,reward.type
+          ,[reward.amount doubleValue]);
+}
+```
+
+- Swift
+
+```
+func rewardVideoAd(_ rewardVideoAd: GNSRewardVideoAd!, didRewardUserWith reward: GNSAdReward!) {
+    print("ViewController: Reward received type=" + reward.type + " , amount=\(reward.amount.doubleValue)")
 }
 ```
