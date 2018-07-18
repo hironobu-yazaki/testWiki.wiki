@@ -223,7 +223,7 @@ Import GNSVideoReward of Geniee SDK.
 - ObjectiveC  
 Import the header file and add Delegate.
 
-例：ViewController.h
+Example：ViewController.h
 
 ```
 #import <GNAdSDK/GNSRequest.h>
