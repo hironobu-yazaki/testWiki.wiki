@@ -59,7 +59,7 @@ Please refer to the introduction method from the link of the ad network from the
 | [Nend](RewardVideo-Ad-Integration-ADNW-Nend-For-iOS-english.md) | 4.0.6 | 
 | [AMoAd](RewardVideo-Ad-Integration-ADNW-Amoad-For-iOS-english.md) | 5.2.1 | 
 
-## 動画リワード広告の実装
+## Implementation of rewarded video
 
 
 ### Delegate method implementation
@@ -93,7 +93,8 @@ To receive notification from the SDK, implement the method of GADRewardBasedVide
 - (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didRewardUserWithReward:(GADAdReward *)reward {
 }
 
-// Tells the delegate that the reward based video ad failed to load.- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didFailToLoadWithError:(NSError *)error {
+// Tells the delegate that the reward based video ad failed to load.
+- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didFailToLoadWithError:(NSError *)error {
 }
 
 // Tells the delegate that a reward based video ad was received.
@@ -208,5 +209,184 @@ if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
 ```
 if GADRewardBasedVideoAd.sharedInstance().isReady == true {
     GADRewardBasedVideoAd.sharedInstance().present(fromRootViewController: self)
+}
+```
+
+## Response when DoubleClick Video Reward Ad is No Fill
+
+If DoubleClick's video reward fails to load, you can prevent the spill of ads by calling Geniee SDK. The implementation procedure is as follows.
+
+### Preparation for implementation
+
+Import GNSVideoReward of Geniee SDK.  
+
+- ObjectiveC  
+Import the header file and add Delegate.
+
+例：ViewController.h
+
+```
+#import <GNAdSDK/GNSRequest.h>
+#import <GNAdSDK/GNSRewardVideoAdDelegate.h>
+@interface ViewController <GADRewardBasedVideoAdDelegate, GNSRewardVideoAdDelegate>
+```
+
+- Swift  
+Add a header file with the following contents.
+
+```
+#import <GNAdSDK/GNSRequest.h>
+#import <GNAdSDK/GNSRewardVideoAdDelegate.h>
+```
+
+Select the project from the navigator area, then select "TARGET" -> "Build Settings".  
+Add path of the header file created above to "Objective-C Bridging Header".
+
+### Delegate method implementation
+
+implementation of GNSRewardVideoAdDelegate.
+
+- ObjectiveC
+<details><summary>About Delegate implementation</summary>
+Set Delegate.
+
+```
+[GNSRewardVideoAd sharedInstance].delegate = self;
+```
+
+To receive notification from the SDK, implement the method of GNSRewardVideoAdDelegate.
+
+```
+// Tells the delegate that the reward based video ad failed to load.
+- (void)rewardVideoAd:(GNSRewardVideoAd *)rewardVideoAd didFailToLoadWithError:(NSError *)error {
+}
+
+// Tells the delegate that a reward based video ad was received.
+- (void)rewardVideoAdDidReceiveAd:(GNSRewardVideoAd *)rewardVideoAd
+{
+}
+
+// Tells the delegate that the reward based video ad started playing.
+- (void)rewardVideoAdDidStartPlaying:(GNSRewardVideoAd *)rewardVideoAd {
+}
+
+// Tells the delegate that the reward based video ad closed.
+- (void)rewardVideoAdDidClose:(GNSRewardVideoAd *)rewardVideoAd {
+}
+
+// Tells the delegate that the reward based video ad has rewarded the user.
+- (void)rewardVideoAd:(GNSRewardVideoAd *)rewardVideoAd didRewardUserWithReward:(GNSAdReward *)reward {
+}
+```
+</details>
+
+- Swift
+<details><summary>About Delegate implementation</summary>
+Set Delegate.
+
+```
+GNSRewardVideoAd.sharedInstance().delegate = self
+```
+
+To receive notification from the SDK, implement the method of GNSRewardVideoAdDelegate.
+
+```
+extension ViewController : GNSRewardVideoAdDelegate {
+
+    // Tells the delegate that a reward based video ad was received.
+    func rewardVideoAdDidReceive(_ rewardVideoAd: GNSRewardVideoAd!) {
+    }
+    
+    // Tells the delegate that the reward based video ad has rewarded the user.
+    func rewardVideoAd(_ rewardVideoAd: GNSRewardVideoAd!, didRewardUserWith reward: GNSAdReward!) {
+    }
+    
+    // Tells the delegate that the reward based video ad failed to load.
+    func rewardVideoAd(_ rewardVideoAd: GNSRewardVideoAd!, didFailToLoadWithError error: Error!) {
+    }
+    
+    // Tells the delegate that the reward based video ad started playing.
+    func rewardVideoAdDidStartPlaying(_ rewardVideoAd: GNSRewardVideoAd!) {
+    }
+    
+    // Tells the delegate that the reward based video ad closed.
+    func rewardVideoAdDidClose(_ rewardVideoAd: GNSRewardVideoAd!) {
+    }
+}
+```
+</details>
+
+### Load rewarded video ad
+
+Implement the load method of Geniee SDK animation reward in the method called when DoubleClick 's Load fails.  
+Specify the Zone ID in the load request.  
+If you want to show another movie after the completion of playback of one movie, you need to make a load request again.  
+
+- ObjectiveC
+```
+- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didFailToLoadWithError:(NSError *)error {
+    GNSRequest *request = [GNSRequest request];
+    [[GNSRewardVideoAd sharedInstance] loadRequest:request
+                                        withZoneID:@"YOUR_ZONE_ID"];
+}
+```
+
+- Swift
+```
+func rewardBasedVideoAd(_ rewardBasedVideoAd: GADRewardBasedVideoAd, didFailToLoadWithError error: Error) {
+    let request = GNSRequest()
+    GNSRewardVideoAd.sharedInstance().load(request, withZoneID: "YOUR_ZONE_ID")
+}
+```
+
+### Display rewarded video
+
+In the order of DoubleClick → Geniee SDK, check whether load is completed, and show movies by show method.  
+Please be sure to execute show after running DoubleClick's Load.  
+
+- ObjectiveC
+
+```
+if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
+    [[GADRewardBasedVideoAd sharedInstance] presentFromRootViewController:self];
+} else if ([[GNSRewardVideoAd sharedInstance] canShow]) {
+    [[GNSRewardVideoAd sharedInstance] show:self];
+}
+```
+
+- Swift
+
+```
+if GADRewardBasedVideoAd.sharedInstance().isReady == true {
+    rewardBasedVideo?.present(fromRootViewController: self)
+} else if GNSRewardVideoAd.sharedInstance().canShow() {
+    GNSRewardVideoAd.sharedInstance().show(self)
+}
+```
+
+### Give users a reward
+
+To maximize revenue with video ads, it is important to remunerate video ad viewers. GNSAdReward includes the following items.  
+
+- reward.type：SSP currency type setting
+- reward.amount：SSP currency amount setting
+
+Use didRewardUserWithReward callback method to reward users.
+
+- ObjectiveC
+
+```
+- (void)rewardVideoAd:(GNSRewardVideoAd *)rewardVideoAd didRewardUserWithReward:(GNSAdReward *)reward {
+    NSLog(@"ViewController: Reward received type=%@, amount=%lf"
+          ,reward.type
+          ,[reward.amount doubleValue]);
+}
+```
+
+- Swift
+
+```
+func rewardVideoAd(_ rewardVideoAd: GNSRewardVideoAd!, didRewardUserWith reward: GNSAdReward!) {
+    print("ViewController: Reward received type=" + reward.type + " , amount=\(reward.amount.doubleValue)")
 }
 ```
