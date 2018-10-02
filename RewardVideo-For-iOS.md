@@ -20,7 +20,7 @@ Geniee SDK をプロジェクトにインストールする必要があります
 | [AppLovin](RewardVideo-Ad-Integration-ADNW-Applovin-For-iOS) | 5.0.1 | 
 | [Unity Ads](RewardVideo-Ad-Integration-ADNW-UnityAds-For-iOS) | 2.2.1 | 
 | [AdColony](RewardVideo-Ad-Integration-ADNW-AdColony-For-iOS) | 3.3.4 | 
-| [CAReward](RewardVideo-Ad-Integration-ADNW-CAReward-For-iOS) | 2.0.0 | 
+| [CAReward](RewardVideo-Ad-Integration-ADNW-CAReward-For-iOS) | 2.3.1 | 
 | [Tapjoy](RewardVideo-Ad-Integration-ADNW-Tapjoy-For-iOS) | 11.12.2 | 
 | [Vungle](RewardVideo-Ad-Integration-ADNW-Vungle-For-iOS) | 6.2.0 | 
 | [Nend](RewardVideo-Ad-Integration-ADNW-Nend-For-iOS) | 4.0.6 | 

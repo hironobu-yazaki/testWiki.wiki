@@ -48,12 +48,13 @@ For installation of Geniee SDK, see the start guide.
 For video rewarding, it is necessary to set SDK and adapter for each ad network.
 Please refer to the introduction method from the link of the ad network from the following.
 
-| Ad network | Version　|
-|:---|---:|
+| Ad network　　　　　　　　　　　　　 | Version　　　　|
+|:-----------|------------:|
 | [maio](RewardVideo-Ad-Integration-ADNW-Maio-For-iOS-english.md) | 1.3.0 |
 | [AppLovin](RewardVideo-Ad-Integration-ADNW-Applovin-For-iOS-english.md) | 5.0.1 | 
 | [Unity Ads](RewardVideo-Ad-Integration-ADNW-UnityAds-For-iOS-english.md) | 2.2.1 | 
 | [AdColony](RewardVideo-Ad-Integration-ADNW-AdColony-For-iOS-english.md) | 3.3.4 | 
+| [CAReward](RewardVideo-Ad-Integration-ADNW-CAReward-For-iOS-english.md) | 2.0.0 | 
 | [Tapjoy](RewardVideo-Ad-Integration-ADNW-Tapjoy-For-iOS-english.md) | 11.12.2 | 
 | [Vungle](RewardVideo-Ad-Integration-ADNW-Vungle-For-iOS-english.md) | 6.2.0 | 
 | [Nend](RewardVideo-Ad-Integration-ADNW-Nend-For-iOS-english.md) | 4.0.6 | 

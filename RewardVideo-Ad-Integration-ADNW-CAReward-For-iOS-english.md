@@ -10,7 +10,6 @@ Describe the CAReward implementation procedure for mediation setting of video re
 
 - Extract RewardVideoAd-Adnw-SDKS.zip
 - Drag and drop MediaSDK.framework into the project and add it.
-- Drag and drop `MediaSDK_Resources.bundle` to the project and add it.
 - Add the folder path of MediaSDK.framework to Target > Build Settings > Framework Search Paths.
 
 ```

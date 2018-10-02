@@ -10,8 +10,6 @@
 手動導入手順はこちら
 - RewardVideoAd-Adnw-SDKS.zipを解凍します。
 - MediaSDK.framework をドラッグアンドドロップでプロジェクトにコピーして追加してください。
-- MediaSDK_Resources.bundleをドラッグアンドドロップでプロジェクトにコピーして追加してください。
-- MediaSDK_Resources.bundle
 - MediaSDK.frameworkのフォルダのパスをTarget > Build Settings> Framework Search Pathsに追加してください。
 
 必要なフレームワークを Build Phases > Link Binary With Libraries に追加してください。
