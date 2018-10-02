@@ -10,7 +10,7 @@
 手動導入手順はこちら
 
 - RewardVideoAd-Adnw-SDKS.zipを解凍します。
-- AmoAdSdkフォルダーをドラッグアンドドロップでプロジェクトにコピーして追加してください。
+- AmoAdSdkフォルダーをドラッグアンドドロップでプロジェクトにコピーして追加してください。(added foldersをCreate groupsを選択)
 - libAMoAd.aのフォルダのパスをTarget > Build Settings> Library Search Pathsに追加してください。
 - 必要なフレームワークを Build Phases > Link Binary With Libraries に追加してください。
 ```
