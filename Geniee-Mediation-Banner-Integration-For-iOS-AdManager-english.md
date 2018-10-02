@@ -41,6 +41,7 @@ Add "GNAdDFPBannerMediationAdapter.framework" to "Embedded Binaries".
 
 ### Add Geniee SDK
 For installation of Geniee SDK, see the start guide.
+※ When using this function, please use Geniee SDK of Version 3.1.1 or higher.
 
 [Start guide](Install-iOS-SDK-english.md)
 

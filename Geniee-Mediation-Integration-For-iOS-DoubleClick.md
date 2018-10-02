@@ -33,7 +33,7 @@ GNAdDFPRewardMediationAdapter.framework をドラッグアンドドロップで�
 </details>
 
 #### 共通対応
-- ナビゲータエリアより"Pods/***.xconfig" を選択する。  
+- ナビゲータエリアより"Pods/***.xcconfig" を選択する。  
   "OTHER_LDFLAGS" から -framework "GoogleMobileAds" を削除する。
 - ナビゲータエリアよりプロジェクトを選択し、"TARGETS" -> "Build Settings" を選択する。  
   "Other Linker Flags" から "GoogleMobileAds" を削除する。

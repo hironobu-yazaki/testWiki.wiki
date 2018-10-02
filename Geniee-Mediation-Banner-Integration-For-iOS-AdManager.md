@@ -39,7 +39,8 @@ GNAdDFPBannerMediationAdapter.framework をドラッグアンドドロップで�
   "Other Linker Flags" から "GoogleMobileAds" を削除する。
 
 ### Geniee SDK の追加
-Geniee SDK のインストールは、下記スタートガイドから行ってください。
+Geniee SDK のインストールは、下記スタートガイドから行ってください。  
+※ 本機能を使用する場合、Version3.1.1以上のGeniee SDKを使用してください。
 
 [スタートガイド](Install-iOS-SDK.md)
 
