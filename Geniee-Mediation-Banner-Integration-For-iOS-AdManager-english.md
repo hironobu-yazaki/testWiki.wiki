@@ -34,7 +34,7 @@ Add "GNAdDFPBannerMediationAdapter.framework" to "Embedded Binaries".
 </details>
 
 #### Common introduction contents
-- Select "Pods/***.xconfig" from the navigator area.  
+- Select "Pods/***.xcconfig" from the navigator area.  
   Delete -framework "GoogleMobileAds" from "OTHER_LDFLAGS".
 - Select a project from the navigator area, then select "TARGETS" -> "Build Settings".  
   Delete "GoogleMobileAds" from "Other Linker Flags".
