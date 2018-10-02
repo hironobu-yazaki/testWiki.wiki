@@ -37,8 +37,8 @@
   - [[RewardVideo|RewardVideo-For-iOS-english]]
 
 #### Ad delivery of the third party SDK
-  - [[Geniee ad delivery via GoogleMobileAd SDK(Banner)|Geniee-Mediation-Banner-Integration-For-iOS-AdManager]]
-  - [[Geniee ad delivery via GoogleMobileAd SDK(RewardVideo)|Geniee-Mediation-Integration-For-iOS-DoubleClick]]
+  - [[Geniee ad delivery via GoogleMobileAd SDK(Banner)|Geniee-Mediation-Banner-Integration-For-iOS-AdManager-english]]
+  - [[Geniee ad delivery via GoogleMobileAd SDK(RewardVideo)|Geniee-Mediation-Integration-For-iOS-DoubleClick-english]]
 
 
 #### Optimization Ads Delivery
