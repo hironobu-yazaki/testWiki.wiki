@@ -152,7 +152,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     app_appid | NSString | アプリのID(ios:数値、Android:パッケージ)
     app_rating | double | アプリの評価
     app_storeURL | NSString | アプリのストアのURL
-    app_targetAge | NSString | アプリの対象年齢、ios-appでいうとrating
+    app_targetAge | NSString | アプリの対象年齢、AppStoreにおけるrating
 
 - UITableViewControllerの実装例：  
 管理画面に下記ネイティブ広告の情報を設定した場合
@@ -201,9 +201,9 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 |  名前       |   型   |  内容               |
 |-----------------|-------|--------------------------|
- optout_text | NString | オプトアウト情報
- optout_image_url | NString | オプトアウト画像URL
- optout_url | NString | オプトアウトページURL
+ optout_text | NSString | オプトアウト情報
+ optout_image_url | NSString | オプトアウト画像URL
+ optout_url | NSString | オプトアウトページURL
 
 サンプルコード
 ```objective-c
@@ -295,16 +295,162 @@ NString *optout_url = nativeAd.optout_url;
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
+## 動画ネイティブ広告
+管理画面よりNative Ad設定情報で動画を許可するoptionを追加することで動画ネイティブ広告を取得することができます。
+
+### クラスとプロトコル
+動画ネイティブ広告では、下記動画プレイヤークラスとプロトコルを使用します。
+- GNSNativeVideoPlayerView 動画ネイティブプレイヤーViewを提供するためのクラス
+- GNSNativeVideoPlayerDelegate 動画ネイティブプレイヤーのイベント通知を受け取るためのプロトコル
+
+### 動画ネイティブ用データ取得
+動画ネイティブ広告を表示する際はGNNativeAdインスタンスからhasVideoContent()を使って動画判定をして下さい。
+
+|  メソッド       |   戻り型   |  内容               |
+|-----------------|-------|--------------------------|
+ hasVideoContent | BOOL | 動画広告保有判定
+
+   ```objc
+    - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
+    {
+        for (GNNativeAd *nativeAd in nativeAds) {
+            if ([nativeAd hasVideoContent]) {
+                //video implements
+            }
+        }
+    }
+   ```
+
+### 動画ネイティブ実装方法
+
+1. `GNSNativeVideoPlayerView`のヘッダーファイルをimportし、Delegateを追加
+    ```objc
+    #import <GNAdSDK/GNNativeAdRequest.h>
+    #import <GNAdSDK/GNNativeAd.h>
+    #import <GNAdSDK/GNSNativeVideoPlayerView.h>
+    @interface ViewController <GNSNativeVideoPlayerDelegate>
+    ```
+
+2. `GNSNativeVideoPlayerView` のインスタンスの生成とView追加
+
+  - GNNativeAdからの生成例
+    ```objc
+    GNSNativeVideoPlayerView videoView = [nativeAd getVideoView]; // GNNativeAd nativeAd
+    ```
+
+  - アプリ側での生成例
+    ```objc
+    GNSNativeVideoPlayerView videoView = [[GNSNativeVideoPlayerView alloc] initWithFrame:rect]; // CGRect rect
+    [containerView addSubview:videoView]
+    ```
+3. `GNSNativeVideoPlayerDelegate`のメソッドを実装し、
+動画ネイティブプレイヤーのイベントを受け取る
+    ```objc
+    @required
+    // Sent when an video ad request succeeded.
+    - (void)onVideoReceiveSetting:(GNSVideoPlayerView*)view;
+    @optional
+    // Sent when an video ad request failed.
+    - (void)onVideoFailWithError:(GNSVideoPlayerView*)view error:(NSError *)error;
+
+    // Sent when an video ad play started.
+    - (void)onVideoStartPlaying:(GNSVideoPlayerView*)view;
+
+    // Sent when an video ad okay completed.
+    - (void)onVideoPlayComplete:(GNSVideoPlayerView*)view;
+    ```
+複数ネイティブ広告の振り分け処理には、ロード完了の第一引数の`GNSNativeVideoPlayerView`情報で行います。
+
+4. `GNSNativeVideoPlayerDelegate`をGNSNativeVideoViewにセットします。
+    ```objc
+    videoView.nativeDelegate = self; // self implemented GNSNativeVideoPlayerDelegate
+    ```
+
+5. `GNNativeAd`を引数に設定し動画のリクエストをします。
+- NativeAdからの`GNSNativeVideoPlayerView`を生成した場合は以下でリクエストします。
+    ```objc
+    [videoView load];
+    ```
+- アプリ側で`GNSNativeVideoPlayerView`を生成した場合は、GNNativeAdを引数に設定し動画のリクエストをします。
+    ```objc
+    [videoView load:nativeAd]
+    ```
+
+6. 動画の準備ができれば動画準備完了判定と動画開始を実行します。
+    ```objc
+    - (void)onVideoReceiveSetting:(GNSVideoPlayerView*)view {
+        // 動画準備完了判定
+        if ([videoView isReady]) {
+            // 動画再生開始
+            [videoView show];
+        }
+    }
+    ```
+
+7. オプションで以下の値を取得・設定できます。
+ ```objc
+    // videoViewの開放
+    [videoView remove];
+    // mute設定
+    [videoView setMuted:YES]
+    // mute設定取得
+    [videoView getMuted]; // true or false, default true
+    // 動画ファイルの横幅
+    int *width = [videoView getMediaFileWidth]; // 1600
+    // 動画ファイルの縦幅
+    int *height = [videoView getMediaFileHeight]; // 900
+    // 動画ファイルのアスペクト比
+    float *aspect = [videoView getMediaFileAspect]; // 1.777..
+ ```
+
+### 端末回転時でも引続き動画を再生する方法
+以下のIFを使用して、端末回転時のサイズに合わせてGNSNativeVideoPlayerViewのサイズを変更してください。
+ ```objc
+    -(void)viewDidAppear:(BOOL)animated
+    {
+        // 回転通知登録.
+        [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
+        NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(didChangedOrientation:) name:UIDeviceOrientationDidChangeNotification object:nil];
+    }
+
+    - (void)viewDidDisappear:(BOOL)animated
+    {
+        // 回転通知解除.
+        NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+        [nc removeObserver:self name:UIDeviceOrientationDidChangeNotification object:nil];
+        [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
+    }
+
+- (void)didChangedOrientation:(NSNotification *)notification
+{
+    if (videoView) {
+        CGRect frame = CGRectMake(0, 0, width, height)
+        [videoView setFrame:frame];
+    }
+}
+ ```
+
+### 動画の自動再生停止について
+動画ネイティブについては以下のように動画面積が端末コンテンツ表示面積の割合によって再生停止します。
+スクロールによって割合が変化したタイミングや、別アプリに切り替えたタイミングで再生停止されます。
+- 動画再生条件・・・動画面積が端末コンテンツ表示面積の50%以上のとき
+- 動画停止条件・・・動画面積が端末コンテンツ表示面積の50%未満のとき
+
+### 複数動画について
+- 動画表示についてはメモリ負荷を理由に1画面に1つを推奨しております。
+- 不要となった動画インスタンスは開放を推奨しております。
+
 ## SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
 ヘッダファイルのインポート文を書く必要があります。
 - `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
-
     ```objc
     #import <GNAdSDK/GNNativeAdRequest.h>
     #import <GNAdSDK/GNNativeAd.h>
+    #import <GNAdSDK/GNSNativeVideoPlayerView.h>
     ````
 - ファイル名をプロジェクトの「Build Settings」に設定します。  
 プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  

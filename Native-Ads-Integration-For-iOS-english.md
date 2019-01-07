@@ -291,6 +291,154 @@ And it is also possible to control the activation of an external browser by the 
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
+## Movie Native Ad
+By adding option to allow movies with Native Ad setting information from the management screen, you can acquire video native advertisement.
+
+### Classes and Protocol
+Video native ads use the following video player classes and protocols.
+- GNSNativeVideoPlayerView Class for providing video Native Player View.
+- GNSNativeVideoPlayerDelegate Protocol for receiving video native player's event notification.
+
+### Data acquisition for movie native
+When viewing movie native ads, please use hasVideoContent() from GNNativeAd instance to make motion picture judgment.
+
+|  Method       |   Return type	  |  Contents        |
+|-----------------|-------|--------------------------|
+ hasVideoContent | BOOL | Video ads holding decision
+
+
+   ```objc
+    - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
+    {
+        for (GNNativeAd *nativeAd in nativeAds) {
+            if ([nativeAd hasVideoContent]) {
+                //video implements
+            }
+        }
+    }
+   ```
+
+### Native video implementation method
+
+
+1. Import `GNSNativeVideoPlayerView` header file and add Delegate.
+    ```objc
+    #import <GNAdSDK/GNNativeAdRequest.h>
+    #import <GNAdSDK/GNNativeAd.h>
+    #import <GNAdSDK/GNSNativeVideoPlayerView.h>
+    @interface ViewController <GNSNativeVideoPlayerDelegate>
+    ```
+
+2. Generate instances of `GNSNativeVideoPlayerView` and add views.
+
+  - Example of generation from GNNativeAd.
+    ```objc
+    GNSNativeVideoPlayerView videoView = [nativeAd getVideoView]; // GNNativeAd nativeAd
+    ```
+
+  - Example of generation on the application side.
+    ```objc
+    GNSNativeVideoPlayerView videoView = [[GNSNativeVideoPlayerView alloc] initWithFrame:rect]; // CGRect rect
+    [containerView addSubview:videoView]
+    ```
+3. Implement the method of `GNSNativeVideoPlayerDelegate`,
+Receive video native player's event.
+    ```objc
+    @required
+    // Sent when an video ad request succeeded.
+    - (void)onVideoReceiveSetting:(GNSVideoPlayerView*)view;
+    @optional
+    // Sent when an video ad request failed.
+    - (void)onVideoFailWithError:(GNSVideoPlayerView*)view error:(NSError *)error;
+
+    // Sent when an video ad play started.
+    - (void)onVideoStartPlaying:(GNSVideoPlayerView*)view;
+
+    // Sent when an video ad okay completed.
+    - (void)onVideoPlayComplete:(GNSVideoPlayerView*)view;
+    ```
+To distribute multiple native ads, use the `GNSNativeVideoPlayerView` information of the first argument of load completion.
+
+4. Set `GNSNativeVideoPlayerDelegate` to GNSNativeVideoView.
+    ```objc
+    videoView.nativeDelegate = self; // self implemented GNSNativeVideoPlayerDelegate
+    ```
+
+5. Set `GNNativeAd` as an argument and make a video request.
+- If you generate `GNSNativeVideoPlayerView` from NativeAd, request it below.
+    ```objc
+    [videoView load];
+    ```
+- If you generate `GNSNativeVideoPlayerView` on the application side, you set GNNativeAd as an argument and make a video request.
+    ```objc
+    [videoView load:nativeAd]
+    ```
+
+6. If you can prepare the movie, it will judge the movie preparation completion and start the movie.
+    ```objc
+    - (void)onVideoReceiveSetting:(GNSVideoPlayerView*)view {
+        // Video preparation completion determination
+        if ([videoView isReady]) {
+            // Video playback start
+            [videoView show];
+        }
+    }
+    ```
+
+7. The following values can be acquired as options.
+ ```objc
+    // Release of videoView
+    [videoView remove];
+    // Set the mute
+    [videoView setMuted:YES]
+    // get the mute
+    [videoView getMuted]; // true or false, default true
+    // Width of video size
+    int *width = [videoView getMediaFileWidth]; // 1600
+    // Height of video size
+    int *height = [videoView getMediaFileHeight]; // 900
+    // aspect of video size
+    float *aspect = [videoView getMediaFileAspect]; // 1.777..
+ ```
+
+### How to continue to play videos even when the terminal rotates
+Please use the following IF to change the size of GNSNativeVideoPlayerView according to the size at terminal rotation.
+ ```objc
+    -(void)viewDidAppear:(BOOL)animated
+    {
+        // Rotation notification registration.
+        [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
+        NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(didChangedOrientation:) name:UIDeviceOrientationDidChangeNotification object:nil];
+    }
+
+    - (void)viewDidDisappear:(BOOL)animated
+    {
+        // Release of rotation notification.
+        NSNotificationCenter *nc = [NSNotificationCenter defaultCenter];
+        [nc removeObserver:self name:UIDeviceOrientationDidChangeNotification object:nil];
+        [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
+    }
+
+- (void)didChangedOrientation:(NSNotification *)notification
+{
+    if (videoView) {
+        CGRect frame = CGRectMake(0, 0, width, height)
+        [videoView setFrame:frame];
+    }
+}
+ ```
+
+### About stopping automatic playback of movies
+As for movie native, the movie area stops playing according to the ratio of the terminal content display area as follows. Playback is stopped at the timing when the ratio changes due to scrolling or when switching to another application.
+
+- Movie playing condition ... When the moving picture area is 50% or more of the terminal contents display area
+- Movie stop condition ... When the moving image area is less than 50% of the terminal contents display area
+
+### About multiple videos
+- For movie display, we recommend one memory per screen due to memory load.
+- It is recommended to release unnecessary video instances.
+
 ## Integration Ads SDK in Swift
 
 It is neccesary to write an import statetment in header files to Objective-C bridging header file,
@@ -301,6 +449,7 @@ when it utilized iOS SDK (Objective-C) class from Swift.
     ```objc
     #import <GNAdSDK/GNNativeAdRequest.h>
     #import <GNAdSDK/GNNativeAd.h>
+    #import <GNAdSDK/GNSNativeVideoPlayerView.h>
     ````
 - Set file name to [Build Settings] in project
 Choose the target and set the `<name of Project>-Bridging-Header.h` to [Build Settings]->[Swift Compiler]->[Code Generattion]->[Objective-C bridging header]
