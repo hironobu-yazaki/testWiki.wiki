@@ -336,6 +336,7 @@ NString *optout_url = nativeAd.optout_url;
   - GNNativeAdからの生成例
     ```objc
     GNSNativeVideoPlayerView videoView = [nativeAd getVideoView]; // GNNativeAd nativeAd
+    [containerView addSubview:videoView]
     ```
 
   - アプリ側での生成例

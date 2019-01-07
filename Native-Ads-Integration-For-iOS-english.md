@@ -334,6 +334,7 @@ When viewing movie native ads, please use hasVideoContent() from GNNativeAd inst
   - Example of generation from GNNativeAd.
     ```objc
     GNSNativeVideoPlayerView videoView = [nativeAd getVideoView]; // GNNativeAd nativeAd
+    [containerView addSubview:videoView]
     ```
 
   - Example of generation on the application side.
