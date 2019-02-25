@@ -54,5 +54,5 @@
 #### Support Get Starting
   - [[Frequently Asked Questions(Q&A)|QA-For-iOS-english]]
   - [[Output Debug logs|Debug-Log-For-iOS-english]]
-  - [Confirm SDK Version|[Confirm-SDK-Version-english]]
-  - [On continued playback of background music|[Background-Sound-For-iOS-english]]
+  - [[Confirm SDK Version|[Confirm-SDK-Version-english]]
+  - [[On continued playback of background music|[Background-Sound-For-iOS-english]]
