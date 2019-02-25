@@ -5,17 +5,17 @@ Describe the AdColony implementation procedure for mediation setting of video re
 [Startup](Install-iOS-SDK-english.md)<br>
 [Implementation of video reward advertisement](RewardVideo-For-iOS-english.md)
 
-# Cocoapods integration
+# Cocoapods integration(Recommend)
 
 * Currently Geniee Mediation SDK is working well with Tapjoy SDK version 11.12.2
 
 Add the following line to Podfile
 
 ```
-pod 'TapjoySDK', '~> 11.12.2'
+pod 'TapjoySDK', '~> 12.0.0'
 ```
 
-# Manual integration (deprecated)
+# Manual integration
 
 If you install with Cocoapods, introduction by this procedure is unnecessary.
 

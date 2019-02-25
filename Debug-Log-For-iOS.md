@@ -5,10 +5,24 @@ SDK 導入トラブルの解析には、Debugログ出力することで、原�
 
 ## Debugログ出力の設定
 
-- ログ出力フラグを設定します。
-    ```objc
-    _adView.GNAdlogPriority = GNLogPriorityInfo;
-    ```
+- ログ出力フラグの設定
+
+	- info.plistに登録する場合
+	
+		info.plistに以下を設定します。
+	
+	    |  key   | type | value |
+	    |---------------- |------------|------------|
+		GNAdSDK_Log_Level | String | GNLogPriorityInfo
+		
+	
+
+
+	- コードで設定する場合
+	
+		```objc
+		_adView.GNAdlogPriority = GNLogPriorityInfo;
+		```
 
 - ログ出力フラグの設定一覧
 

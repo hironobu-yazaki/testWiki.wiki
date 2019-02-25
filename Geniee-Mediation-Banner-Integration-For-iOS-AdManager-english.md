@@ -13,7 +13,7 @@ pod 'Google-Mobile-Ads-SDK'
 ```
 
 ### Add GNAdDFPBannerMediationAdapter
-#### Introduce with Cocoapods
+#### Introduce with Cocoapods(Recommend)
 Add the following to Podfile.
 
 ```

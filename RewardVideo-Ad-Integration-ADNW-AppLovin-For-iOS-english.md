@@ -5,18 +5,20 @@ Describe the implementation procedure of AppLovin for mediation setting of video
 [Startup](Install-iOS-SDK-english.md)<br>
 [Implementation of video reward advertisement](RewardVideo-For-iOS-english.md)
 
-## Cocoapods integration
+## Cocoapods integration(Recommend)
 
 * Currently Geniee Mediation SDK is working well with AppLovin SDK version 5.0.1
 
 Add the following line to Podfile
 
 ```
-pod 'AppLovinSDK','~> 5.0.1'
+pod 'AppLovinSDK','~> 5.1.1'
 ```
-- Add AppLovin SDK key to Info.plist (Please contact Geniee in charge)
+- `AppLovinSdkKey` to Info.plist  (If you want to check `AppLovinSdkKey `,please contact Geniee in charge)
 
-## Manual integration(deprecated)
+![images/applovin_info_plist.png](images/applovin_info_plist.png)
+
+## Manual integration
 
 If you install with Cocoapods, introduction by this procedure is unnecessary.
 

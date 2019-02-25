@@ -16,15 +16,15 @@ Geniee SDK をプロジェクトにインストールする必要があります
 
 | アドネットワーク　　　　　　　　　　　　　 | 検証済みバージョン　　　　|
 |:-----------|------------:|
-| [maio](RewardVideo-Ad-Integration-ADNW-Maio-For-iOS) | 1.3.0 |
-| [AppLovin](RewardVideo-Ad-Integration-ADNW-Applovin-For-iOS) | 5.0.1 | 
-| [Unity Ads](RewardVideo-Ad-Integration-ADNW-UnityAds-For-iOS) | 2.2.1 | 
-| [AdColony](RewardVideo-Ad-Integration-ADNW-AdColony-For-iOS) | 3.3.4 | 
+| [maio](RewardVideo-Ad-Integration-ADNW-Maio-For-iOS) | 1.4.0 |
+| [AppLovin](RewardVideo-Ad-Integration-ADNW-Applovin-For-iOS) | 5.1.1 | 
+| [Unity Ads](RewardVideo-Ad-Integration-ADNW-UnityAds-For-iOS) | 2.3.0 | 
+| [AdColony](RewardVideo-Ad-Integration-ADNW-AdColony-For-iOS) | 3.3.5 | 
 | [CAReward](RewardVideo-Ad-Integration-ADNW-CAReward-For-iOS) | 2.3.1 | 
-| [Tapjoy](RewardVideo-Ad-Integration-ADNW-Tapjoy-For-iOS) | 11.12.2 | 
+| [Tapjoy](RewardVideo-Ad-Integration-ADNW-Tapjoy-For-iOS) | 12.0.0 | 
 | [Vungle](RewardVideo-Ad-Integration-ADNW-Vungle-For-iOS) | 6.2.0 | 
-| [Nend](RewardVideo-Ad-Integration-ADNW-Nend-For-iOS) | 4.0.6 | 
-| [AMoAd](RewardVideo-Ad-Integration-ADNW-Amoad-For-iOS) | 5.2.1 | 
+| [Nend](RewardVideo-Ad-Integration-ADNW-Nend-For-iOS) | 5.0.2 | 
+| [AMoAd](RewardVideo-Ad-Integration-ADNW-Amoad-For-iOS) | playable1.0.0 | 
 
 ## サンプルプロジェクト
 

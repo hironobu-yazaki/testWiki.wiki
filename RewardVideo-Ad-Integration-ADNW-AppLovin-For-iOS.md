@@ -4,18 +4,19 @@
 [スタートアップ](Install-iOS-SDK)<br>
 [動画リワード広告の実装](RewardVideo-For-iOS)
 
-# Cocoapodsで導入する
+# Cocoapodsで導入する(推奨)
 
 Podfileに以下を記述します。
-* GenieeSDKメディエーションとして確認できているバージョンが1.3.0になります。
 
 ```
-pod 'AppLovinSDK','~> 5.0.1'
+pod 'AppLovinSDK','~> 5.1.1'
 
 ```
-- AppLovin SDK key を Info.plist に追加してください。(Geniee担当にご連絡お願いします
+- `AppLovinSdkKey` を Info.plist に追加してください。(`ApplovinKey`については、Geniee担当にご連絡お願いします
 
-# 手動でライブラリを導入する(非推奨)
+![images/applovin_info_plist.png](images/applovin_info_plist.png)
+
+# 手動でライブラリを導入する
 
 Cocoapodsで導入していただいた場合、この手順での導入は不要です。
 

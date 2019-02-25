@@ -5,7 +5,7 @@ Describe the UnityAds implementation procedure for mediation setting of video re
 [Startup](Install-iOS-SDK-english.md)<br>
 [Implementation of video reward advertisement](RewardVideo-For-iOS-english.md)
 
-# Cocoapods integration
+# Cocoapods integration(Recommend)
 
 * Currently Geniee Mediation SDK is working well with Tapjoy SDK version 2.2.1
 
@@ -13,10 +13,10 @@ Add the following line to Podfile
 
 
 ```
-pod 'UnityAds', '~> 2.2.1'
+pod 'UnityAds', '~> 2.3.0'
 ```
 
-# Manual integration (deprecated)
+# Manual integration
 
 If you install with Cocoapods, introduction by this procedure is unnecessary.
 

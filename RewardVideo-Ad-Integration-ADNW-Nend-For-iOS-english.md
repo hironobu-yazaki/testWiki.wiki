@@ -5,17 +5,17 @@ Describe the implementation procedure to mediate Nend with RewardVideo advertise
 [Startup](Install-iOS-SDK-english.md)<br>
 [Implementation of video reward advertisement](RewardVideo-For-iOS-english.md)
 
-# Cocoapods integration
+# Cocoapods integration(Recommend)
 
 * Currently Geniee Mediation SDK is working well with Nend SDK version 4.0.6
 
 Add the following line to Podfile
 
 ```
-pod 'NendSDK_iOS', '~> 4.0.6'
+pod 'NendSDK_iOS', '~> 5.0.2'
 ```
 
-# Manual integration (deprecated)
+# Manual integration
 
 If you install with Cocoapods, introduction by this procedure is unnecessary.
 

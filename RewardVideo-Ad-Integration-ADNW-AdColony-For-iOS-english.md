@@ -5,17 +5,17 @@ Describe the AdColony implementation procedure for mediation setting of video re
 [Startup](Install-iOS-SDK-english.md)<br>
 [Implementation of video reward advertisement](RewardVideo-For-iOS-english.md)
 
-## Cocoapods integration
+## Cocoapods integration(Recommend)
 
 * Currently Geniee Mediation SDK is working well with AdColony SDK version 3.3.4
 
 Add the following line to Podfile
 
 ```
-pod 'AdColony', '~> 3.3.4'
+pod 'AdColony', '~> 3.3.5'
 ```
 
-## Manual integration (deprecated)
+## Manual integration
 
 If you install with Cocoapods, introduction by this procedure is unnecessary.
 
@@ -27,13 +27,6 @@ Drag and drop the AdColony SDK `AdColony.framework` to the project and add it.
 
 Add the folder path of `AdColony.framework` to Target > Build Settings > Framework Search Paths.
 
-Drag and drop the AdColony SDK Adapter to the project and add it.
-
-
-```
-adapter/AdColony/GNSAdapterAdColonyRewardVideoAd.h
-adapter/AdColony/GNSAdapterAdColonyRewardVideoAd.m
-```
 
 Add the following necessary frameworks to Build Phases > Link Binary With Libraries.
 

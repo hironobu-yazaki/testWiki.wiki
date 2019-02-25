@@ -6,6 +6,18 @@ Please do not output logs when you release application.
 ## Setting Debug logs output
 
 - Set logs output flag  
+
+	- When registering in info.plist
+	
+		Set the following in info.plist.
+	
+	    |  key   | type | value |
+	    |---------------- |------------|------------|
+		GNAdSDK_Log_Level | String | GNLogPriorityInfo
+		
+
+	- When setting with code
+	
     ```objc
     _adView.GNAdlogPriority = GNLogPriorityInfo;
     ```

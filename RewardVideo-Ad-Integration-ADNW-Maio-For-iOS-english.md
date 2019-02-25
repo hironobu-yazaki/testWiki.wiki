@@ -5,21 +5,21 @@ Describe the implementation procedure to mediate Maio with RewardVideo advertise
 [Startup](Install-iOS-SDK-english.md)<br>
 [Implementation of video reward advertisement](RewardVideo-For-iOS-english.md)
 
-# Cocoapods integration
+# Cocoapods integration(Recommend)
 
 * Currently Geniee Mediation SDK is working well with Maio SDK version 1.3.0
 
 Add the following line to Podfile
 
 ```
-pod 'MaioSDK', '~> 1.3.0'
+pod 'MaioSDK', '~> 1.4.0'
 ```
 
-# Manual integration(deprecated)
+# Manual integration
 
 If you install with Cocoapods, introduction by this procedure is unnecessary.
 
-<!--<details><summary>Click here to see manual integration</summary>-->
+<details><summary>Click here to see manual integration</summary>
 
 - Extract RewardVideoAd-Adnw-SDKS.zip
 - Drag and drop the Maio SDK framework to the project and add it.

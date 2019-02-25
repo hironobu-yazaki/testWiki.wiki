@@ -4,18 +4,18 @@
 [スタートアップ](Install-iOS-SDK)<br>
 [動画リワード広告の実装](RewardVideo-For-iOS)
 
-# Cocoapodsで導入する
+# Cocoapodsで導入する(推奨)
 
 Podfileに以下を記述します。
 * GenieeSDKメディエーションとして確認できているバージョンが11.12.2になります。
 
 ```
 
-pod 'TapjoySDK', '~> 11.12.2'
+pod 'TapjoySDK', '~> 12.0.0'
 
 ```
 
-# 手動でライブラリを導入する(非推奨)
+# 手動でライブラリを導入する
 
 Cocoapodsで導入していただいた場合、この手順での導入は不要です。
 

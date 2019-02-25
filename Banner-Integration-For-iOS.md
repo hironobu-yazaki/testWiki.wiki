@@ -24,7 +24,7 @@ iOS バナー広告配信には、下記クラスを使用します。
     #import <GNAdSDK/GNAdView.h>
     ```
 
-2. `GNAdViewDelegate`プロトコルを採用します。
+2. `GNAdViewDelegate`プロトコルを採用します。<br>
     ```objc
     @interface MyViewController : UIViewController<GNAdViewDelegate>
     {
@@ -36,14 +36,17 @@ iOS バナー広告配信には、下記クラスを使用します。
     GNAdView *_adView;
     ```
 
-4. `GNAdView` のインスタンスを初期化します。
+4. `GNAdView` のインスタンスを初期化します。<br>
     ```objc
-    _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
-                                   adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
+    _adView = [[GNAdView alloc] initWithAdSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
     ```
-initWithFrameパラメータは、広告の画面配置領域を設定します。  
-adSizeTypeパラメータは、広告のサイズタイプを設定します。  
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+   <br>or<br>
+    ```objc
+    _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50) adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
+    ```
+initWithAdSizeType,initWithFrameパラメータは、広告の画面配置領域を設定します。  <br>
+adSizeTypeパラメータは、広告のサイズタイプを設定します。  <br>
+YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。<br>
 
 5. `GNAdView`のdelegateを設定します。  
 バナー広告処理サイクルイベントのは、delegate経由で通知されます。  
@@ -229,9 +232,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 
     class MyViewController: UIViewController, GNAdViewDelegate {
 
-        var _adView : GNAdView = GNAdView(frame: CGRectMake(0, 20, 320, 50),
-                                     adSizeType:GNAdSizeTypeSmall,
-                                          appID:"YOUR_SSP_APP_ID")
+        var _adView : GNAdView = GNAdView(adSizeType:GNAdSizeTypeSmall, appID:"YOUR_SSP_APP_ID")
 
         override func viewDidLoad() {
             super.viewDidLoad()

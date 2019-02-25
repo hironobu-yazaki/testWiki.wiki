@@ -4,18 +4,18 @@
 [スタートアップ](Install-iOS-SDK)<br>
 [動画リワード広告の実装](RewardVideo-For-iOS)
 
-# Cocoapodsで導入する
+# Cocoapodsで導入する(推奨)
 
 Podfileに以下を記述します。
 * GenieeSDKメディエーションとして確認できているバージョンが1.3.0になります。
 
 ```
 
-pod 'MaioSDK', '~> 1.3.0'
+pod 'MaioSDK', '~> 1.4.0'
 
 ```
 
-# 手動でライブラリを導入する(非推奨)
+# 手動でライブラリを導入する
 
 Cocoapodsで導入していただいた場合、この手順での導入は不要です。
 

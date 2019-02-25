@@ -4,17 +4,16 @@
 [スタートアップ](Install-iOS-SDK)<br>
 [動画リワード広告の実装](RewardVideo-For-iOS)
 
-# Cocoapodsで導入する
+# Cocoapodsで導入する(推奨)
 
 Podfileに以下を記述します。
 * GenieeSDKメディエーションとして確認できているバージョンが3.3.4になります。
 
 ```
-
-pod 'AdColony', '~> 3.3.4'
+pod 'AdColony', '~> 3.3.5'
 ```
 
-# 手動でライブラリを導入する(非推奨)
+# 手動でライブラリを導入する
 
 Cocoapodsで導入していただいた場合、この手順での導入は不要です。
 
@@ -28,11 +27,6 @@ AdColony.framework
 
 AdColony.frameworkのフォルダのパスをTarget > Build Settings> Framework Search Pathsに追加してください。
 
-AdColony SDK Adapter をドラッグアンドドロップでプロジェクトにコピーして追加してください。
-
-adapter/AdColony/GNSAdapterAdColonyRewardVideoAd.h
-
-adapter/AdColony/GNSAdapterAdColonyRewardVideoAd.m
 
 必要なフレームワークを Build Phases > Link Binary With Libraries に追加してください。
 ```

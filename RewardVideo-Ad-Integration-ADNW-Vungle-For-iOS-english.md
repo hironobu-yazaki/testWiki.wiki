@@ -5,7 +5,7 @@ Describe the Vungle implementation procedure for mediation setting of video rewa
 [Startup](Install-iOS-SDK-english.md)<br>
 [Implementation of video reward advertisement](RewardVideo-For-iOS-english.md)
 
-# Cocoapods integration
+# Cocoapods integration(Recommend)
 
 * Currently Geniee Mediation SDK is working well with Vungle SDK version 6.2.0
 
@@ -18,7 +18,7 @@ pod 'VungleSDK-iOS', '~> 6.2.0'
 
 ```
 
-# Manual integration (deprecated)
+# Manual integration
 
 If you install with Cocoapods, introduction by this procedure is unnecessary.
 
