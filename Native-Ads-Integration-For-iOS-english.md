@@ -394,12 +394,24 @@ To distribute multiple native ads, use the `GNSNativeVideoPlayerView` informatio
     [videoView setMuted:YES]
     // get the mute
     [videoView getMuted]; // true or false, default true
+    // Set the visibility of mute button
+    [videoView setVisibilityMuteButton:YES];
+    // Get the visibility of mute button
+    [videoView getVisibilityMuteButton]; // true or false, default true
+    // Set the visibility of progress bar
+    [videoView setVisibilityProgressbar:YES];
+    // Get the visibility of progress bar
+    [videoView getVisibilityProgressbar]; // true or false, default true
     // Width of video size
     int *width = [videoView getMediaFileWidth]; // 1600
     // Height of video size
     int *height = [videoView getMediaFileHeight]; // 900
     // aspect of video size
     float *aspect = [videoView getMediaFileAspect]; // 1.777..
+    // Get the duration of video
+    float duration = [videoView getDuration]; // 30.000
+    // Get the current playing time of video
+    float playTime = [videoView getCurrentposition]; // 15.000
  ```
 
 ### How to continue to play videos even when the terminal rotates
