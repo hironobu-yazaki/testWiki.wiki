@@ -16,8 +16,3 @@ Frameworkのライブラリを確認する場合は、Finderの右クリック�
 rewardMediation Adapterのバージョンを確認する場合は、Adapterのソースコードの`adapterVersion`メソッドに記載されている数値を確認してください。
 ![image](images/confirm-adapter-version.png)
 
-
-## DFP Adapterのバージョンルール
-GNAdSDK:3.3.0よりDFP Adapterのバージョンルールは`<GNAdSDK SDK version>.<adapter patch version>`となります。そのため、GNAdSDKのバージョンが上がる場合はそのSDKで動作検証が完了したDFP Adapterが作成されます。また、DFP Adapterの修正がある場合はadapter patch versionが上がります。<br>
-例えばGNAdSDK:3.3.0であれば、GNAdDFPBannerMediationAdapterのバージョンは3.3.0.0となりますが、DFP Adapterの修正がある場合は3.3.0.1となります。
-
