@@ -404,15 +404,15 @@ NString *optout_url = nativeAd.optout_url;
     [videoView setVisibilityProgressbar:YES];
     // プログレスバー表示状態取得
     [videoView getVisibilityProgressbar]; // true or false, default true
-    // 動画ファイルの横幅
-    int *width = [videoView getMediaFileWidth]; // 1600
-    // 動画ファイルの縦幅
-    int *height = [videoView getMediaFileHeight]; // 900
-    // 動画ファイルのアスペクト比
-    float *aspect = [videoView getMediaFileAspect]; // 1.777..
-    // 動画時間取得
+    // 動画の横幅取得
+    int width = [videoView getMediaFileWidth]; // 1600
+    // 動画の縦幅取得
+    int height = [videoView getMediaFileHeight]; // 900
+    // 動画のアスペクト比取得
+    float aspect = [videoView getMediaFileAspect]; // 1.777..
+    // 動画の総秒数取得
     float duration = [videoView getDuration]; // 30.000
-    // 現在再生時間取得
+    // 現在の再生秒数取得
     float playTime = [videoView getCurrentposition]; // 15.000
  ```
 
