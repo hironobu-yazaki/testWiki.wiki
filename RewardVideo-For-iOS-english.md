@@ -176,4 +176,6 @@ Add the following to the <app name> Info.plist file of the Xcode project:
 </dict>
 ```
 
+## Implementation method to display advertisement with higher unit price than
+By displaying advertisements after several tens of seconds from the ad ready event, we may increase unit price. This is because, when requesting a plurality of advertisements at the same time to prepare the first advertisement, the application side is notified of the preparation completion, and there is a possibility that the advertisement with a higher unit price becomes ready in a few seconds thereafter That is why. Therefore, by receiving the advertisement acquisition process in advance, it is possible to acquire a higher unit price advertisement.
 

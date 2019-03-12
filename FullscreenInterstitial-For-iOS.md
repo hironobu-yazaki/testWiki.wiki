@@ -21,6 +21,10 @@ Geniee SDK をプロジェクトにインストールする必要があります
 | [AppLovin](FullscreenInterstitial-Ad-Integration-ADNW-Applovin-For-iOS) | 5.0.1 | 
 | [Nend](FullscreenInterstitial-Ad-Integration-ADNW-Nend-For-iOS) | 5.0.2 | 
 | [Zucks](FullscreenInterstitial-Ad-Integration-ADNW-Zucks-For-iOS) | 4.7.8 | 
+| [Tapjoy](FullscreenInterstitial-Ad-Integration-ADNW-Tapjoy-For-iOS) | 12.0.0 |
+| [UnityAds](FullscreenInterstitial-Ad-Integration-ADNW-UnityAds-For-iOS) | 2.3.0 |
+| [Vungle](FullscreenInterstitial-Ad-Integration-ADNW-Vungle-For-iOS) | 6.2.0 |
+| [i-mobile](FullscreenInterstitial-Ad-Integration-ADNW-Imobile-For-iOS) | 2.0.29 |
 
 ## サンプルプロジェクト
 
@@ -126,3 +130,7 @@ if ([[GNSFullscreenInterstitialAd sharedInstance] canShow]) {
 
 ```
 
+## より高単価な広告を表示する実装方法
+広告準備完了イベントから数十秒経過後に広告を表示することで、単価をより高くすることがあります。
+これは複数の広告を同時にリクエストして最初の広告の準備が完了した時点でアプリ側に準備完了を通知しており、それよりも高単価な広告がその数秒後に準備完了となる可能性があるためです。
+そのため、広告取得処理を事前に実施して頂くことで、より高単価な広告を取得することができます。

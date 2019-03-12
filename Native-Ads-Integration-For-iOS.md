@@ -454,6 +454,12 @@ NString *optout_url = nativeAd.optout_url;
 - 動画表示についてはメモリ負荷を理由に1画面に1つを推奨しております。
 - 不要となった動画インスタンスは開放を推奨しております。
 
+### 動画のレギュレーション
+動画広告についてadvertiserとoptout-urlの表示は
+必ず行ってください。
+アプリの特性上、表示させたくないなどの理由がある場合は
+Geniee担当者にご相談ください。
+
 ## SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに

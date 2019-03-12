@@ -26,7 +26,10 @@ Refer to the installation method from the link below.
 | [AppLovin](FullscreenInterstitial-Ad-Integration-ADNW-Applovin-For-iOS-english) | 5.0.1 | 
 | [Nend](FullscreenInterstitial-Ad-Integration-ADNW-Nend-For-iOS-english) | 5.0.2 | 
 | [Zucks](FullscreenInterstitial-Ad-Integration-ADNW-Zucks-For-iOS-english) | 4.7.8 | 
-
+| [Tapjoy](FullscreenInterstitial-Ad-Integration-ADNW-Tapjoy-For-iOS-english) | 12.0.0 | 
+| [UnityAds](FullscreenInterstitial-Ad-Integration-ADNW-UnityAds-For-iOS-english) | 2.3.0 | 
+| [Vungle](FullscreenInterstitial-Ad-Integration-ADNW-Vungle-For-iOS-english) | 6.2.0 | 
+| [i-mobile](FullscreenInterstitial-Ad-Integration-ADNW-Imobile-For-iOS-english) | 2.0.29 | 
 ## Sample project
 
 Objective-C
@@ -131,4 +134,6 @@ if ([[GNSFullscreenInterstitialAd sharedInstance] canShow]) {
 }
 ```
 
+## Implementation method to display advertisement with higher unit price than
+By displaying advertisements after several tens of seconds from the ad ready event, we may increase unit price. This is because, when requesting a plurality of advertisements at the same time to prepare the first advertisement, the application side is notified of the preparation completion, and there is a possibility that the advertisement with a higher unit price becomes ready in a few seconds thereafter That is why. Therefore, by receiving the advertisement acquisition process in advance, it is possible to acquire a higher unit price advertisement.
 
