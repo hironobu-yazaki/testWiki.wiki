@@ -412,6 +412,8 @@ To distribute multiple native ads, use the `GNSNativeVideoPlayerView` informatio
     float duration = [videoView getDuration]; // 30.000
     // Get the current play time of seconds
     float playTime = [videoView getCurrentposition]; // 15.000
+    // playing judgment
+    [videoView isPlaying]; // true or false
  ```
 
 ### How to continue to play videos even when the terminal rotates

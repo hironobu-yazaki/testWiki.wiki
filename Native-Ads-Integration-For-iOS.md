@@ -414,6 +414,8 @@ NString *optout_url = nativeAd.optout_url;
     float duration = [videoView getDuration]; // 30.000
     // 現在の再生秒数取得
     float playTime = [videoView getCurrentposition]; // 15.000
+    // 再生中判定
+    [videoView isPlaying]; // true or false
  ```
 
 ### 端末回転時でも引続き動画を再生する方法
