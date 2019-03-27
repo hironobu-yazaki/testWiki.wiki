@@ -455,7 +455,7 @@ As for movie native, the movie area stops playing according to the ratio of the 
 - It is recommended to release unnecessary video instances.
 
 ### Regulation of video advertisement
-About video advertisement advertiser and optout-url display Please be sure to go. If there are reasons such as not wanting to display due to the characteristics of the application Please consult Geniee representative.
+About video advertisement optout-url display Please be sure to go. If there are reasons such as not wanting to display due to the characteristics of the application Please consult Geniee representative.
 
 ## Integration Ads SDK in Swift
 

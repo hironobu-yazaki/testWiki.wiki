@@ -457,7 +457,7 @@ NString *optout_url = nativeAd.optout_url;
 - 不要となった動画インスタンスは開放を推奨しております。
 
 ### 動画のレギュレーション
-動画広告についてadvertiserとoptout-urlの表示は
+動画広告についてoptout-urlの表示は
 必ず行ってください。
 アプリの特性上、表示させたくないなどの理由がある場合は
 Geniee担当者にご相談ください。
