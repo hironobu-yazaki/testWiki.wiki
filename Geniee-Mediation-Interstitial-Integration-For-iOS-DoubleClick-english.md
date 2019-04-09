@@ -11,6 +11,21 @@ Add the following to Podfile.
 ```
 pod 'Google-Mobile-Ads-SDK'
 ```
+<details><summary>Points to note when introducing GoogleMobileAds</summary>
+If you are introducing GoogleMobileAds, the application crashes unless you include the admob or Google Ad Manager tag in Info.plist.
+
+- Information of admob  
+```
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-################~##########</string>
+```
+
+- Information of Google Ad Manager  
+```
+<key>GADIsAdManagerApp</key>
+<true/>
+```
+</details>
 
 ### Add GNAdDFPFullscreenInterstitialMediationAdapter
 #### Introduce with Cocoapods
@@ -32,12 +47,6 @@ Copy GNAdDFPFullscreenInterstitialMediationAdapter.framework to the project by d
 Select the project from the navigator area, then select "TARGET" -> "General".  
 Add "GNAdDFPFullscreenInterstitialMediationAdapter.framework" to "Embedded Binaries".
 </details>
-
-#### Common introduction contents
-- Select "Pods/***.xcconfig" from the navigator area.  
-  Delete -framework "GoogleMobileAds" from "OTHER_LDFLAGS".
-- Select a project from the navigator area, then select "TARGETS" -> "Build Settings".  
-  Delete "GoogleMobileAds" from "Other Linker Flags".
 
 ### Add Geniee SDK
 For installation of Geniee SDK, see the start guide.

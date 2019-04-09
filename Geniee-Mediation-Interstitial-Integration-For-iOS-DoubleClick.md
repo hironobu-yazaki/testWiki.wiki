@@ -11,6 +11,21 @@ Podfileに以下の行を記述します。
 ```
 pod 'Google-Mobile-Ads-SDK'
 ```
+<details><summary>GoogleMobileAds導入の注意点</summary>
+GoogleMobileAdsを導入する場合、Info.plistにadmobかGoogle Ad Managerの以下のいずれかの情報を記載しなければ、アプリがクラッシュします。
+
+- admobの情報  
+```
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-################~##########</string>
+```
+
+- Google Ad Managerの情報  
+```
+<key>GADIsAdManagerApp</key>
+<true/>
+```
+</details>
 
 ### GNAdDFPFullscreenInterstitialMediationAdapterの追加
 #### Cocoapodsで導入する
@@ -31,12 +46,6 @@ GNAdDFPFullscreenInterstitialMediationAdapter.framework をドラッグアンド
 ナビゲータエリアよりプロジェクトを選択し、"TARGET" -> "General" を選択する。  
 "Embedded Binaries" へ　"GNAdDFPFullscreenInterstitialMediationAdapter.framework" を追加する。
 </details>
-
-#### 共通対応
-- ナビゲータエリアより"Pods/***.xcconfig" を選択する。  
-  "OTHER_LDFLAGS" から -framework "GoogleMobileAds" を削除する。
-- ナビゲータエリアよりプロジェクトを選択し、"TARGETS" -> "Build Settings" を選択する。  
-  "Other Linker Flags" から "GoogleMobileAds" を削除する。
 
 ### Geniee SDK の追加
 Geniee SDK のインストールは、下記スタートガイドから行ってください。
