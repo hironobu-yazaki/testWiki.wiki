@@ -1,5 +1,7 @@
 ## 日本語
 
+**Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
+
 #### スタートガイド
   - [[App IDの取得|Get-AppID]]
   - [[広告SDKの導入|Install-iOS-SDK]]
