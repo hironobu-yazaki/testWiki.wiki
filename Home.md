@@ -1,7 +1,5 @@
 ## 日本語
 
-<font color="Red">**Geniee SDKマニュアルは</font> https://developers.geniee.co.jp <font color="Red">へ移動しました。**</font>
-
 #### スタートガイド
   - [[App IDの取得|Get-AppID]]
   - [[広告SDKの導入|Install-iOS-SDK]]
