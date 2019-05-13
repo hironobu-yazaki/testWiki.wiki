@@ -1,6 +1,6 @@
 ## 日本語
 
-**Geniee SDKマニュアルは https://developers.geniee.co.jp へ移動しました。**
+**<font color="Red">Geniee SDKマニュアルは</font> https://developers.geniee.co.jp <font color="Red">へ移動しました。</font>**
 
 #### スタートガイド
   - [[App IDの取得|Get-AppID]]
